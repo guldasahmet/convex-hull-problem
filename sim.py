@@ -22,10 +22,6 @@ class ConvexHullSimulation:
         self.accent_red = '#ff6b6b'
         self.accent_cyan = '#4ecdc4'
         
-        # Simülasyon durumu
-        self.is_running = False
-        self.speed = 1.0  # Saniye cinsinden bekleme süresi
-        
         self.create_widgets()
         
     def create_widgets(self):
@@ -49,22 +45,6 @@ class ConvexHullSimulation:
                  command=self.run_graham_simulation,
                  bg=self.accent_cyan, fg='white', font=("Segoe UI", 11, "bold"),
                  padx=20, pady=10, cursor="hand2").pack(side=tk.LEFT, padx=10)
-        
-        tk.Button(button_frame, text="⏸ DURAKLAT / DEVAM", 
-                 command=self.toggle_pause,
-                 bg='#ffa502', fg='white', font=("Segoe UI", 11, "bold"),
-                 padx=20, pady=10, cursor="hand2").pack(side=tk.LEFT, padx=10)
-        
-        # Hız kontrolü
-        speed_frame = tk.Frame(control_panel, bg='#2d2d2d')
-        speed_frame.pack(pady=5)
-        tk.Label(speed_frame, text="Hız:", bg='#2d2d2d', fg='white', 
-                font=("Segoe UI", 10)).pack(side=tk.LEFT, padx=5)
-        self.speed_var = tk.DoubleVar(value=1.0)
-        tk.Scale(speed_frame, from_=0.5, to=3.0, resolution=0.5, 
-                orient=tk.HORIZONTAL, variable=self.speed_var,
-                bg='#2d2d2d', fg='white', length=200,
-                command=self.update_speed).pack(side=tk.LEFT)
         
         # Ana Container
         main_container = tk.Frame(self.root, bg=self.bg_color)
@@ -103,12 +83,6 @@ class ConvexHullSimulation:
         
         # İlk noktaları çiz
         self.draw_initial_points()
-        
-    def update_speed(self, val):
-        self.speed = float(val)
-        
-    def toggle_pause(self):
-        self.is_running = not self.is_running
         
     def draw_initial_points(self):
         """Başlangıçta 5 noktayı göster"""
@@ -156,14 +130,8 @@ class ConvexHullSimulation:
         return (p2[0] - p1[0]) * (p3[1] - p1[1]) - (p2[1] - p1[1]) * (p3[0] - p1[0])
     
     def wait(self):
-        """Belirlenen hıza göre bekle"""
-        if self.is_running:
-            time.sleep(self.speed)
-            while not self.is_running:
-                time.sleep(0.1)
-                self.root.update()
-        else:
-            time.sleep(self.speed)
+        """Adımlar arası bekleme (1 saniye)"""
+        time.sleep(1.0)
         self.root.update()
         
     # ==================== KABA KUVVET SİMÜLASYONU ====================
