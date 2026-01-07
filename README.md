@@ -536,6 +536,7 @@ Bu proje eğitim amaçlıdır.
 
 ## 🙏 Teşekkürler
 
+- Seçkin Yılmaz - Algoritma Analizi ve Tasarımı Dersi Hocası
 - Python Community - Harika dokümantasyon için
 - Matplotlib Team - Güçlü görselleştirme kütüphanesi için
 
